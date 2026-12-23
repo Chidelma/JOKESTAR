@@ -1,7 +1,12 @@
+.panel { display: grid; gap: var(--w-space-4); min-width: 0; padding: clamp(1rem, 4vw, 1.5rem); background: var(--w-surface); border: 1px solid var(--w-border); border-radius: 1rem; }
+.panel h2 { margin: 0; font-size: 1.25rem; }
 .answer { display: grid; gap: var(--w-space-4); min-width: 0; }
-.jokes { counter-reset: joke; display: grid; gap: var(--w-space-3); padding: 0; background: transparent; }
-.jokes w-list-item { counter-increment: joke; display: flex; gap: var(--w-space-3); height: auto; padding: var(--w-space-4); white-space: normal; border: 1px solid var(--w-border); border-radius: 0.75rem; }
+.jokes .w-list, .jokes.w-list { display: grid; gap: var(--w-space-3); padding: 0; border: 0; background: transparent; }
+.jokes { counter-reset: joke; }
+.jokes w-list-item { counter-increment: joke; display: flex; align-items: baseline; gap: var(--w-space-3); padding: var(--w-space-4); border: 1px solid var(--w-border); border-radius: 0.75rem; }
 .jokes w-list-item::before { content: counter(joke); flex: none; min-width: 1.5rem; font-weight: 700; color: var(--w-primary); }
+.jokes .w-list-item { display: block; flex: 1; min-width: 0; min-height: 0; padding: 0; background: transparent; }
+.jokes [aria-hidden="true"] { display: none; }
 .joke { white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
 .note { margin: 0; font-size: 0.875rem; color: var(--w-text-subtle); }
 .hint { margin: 0; padding: var(--w-space-8) 0; text-align: center; color: var(--w-text-subtle); }

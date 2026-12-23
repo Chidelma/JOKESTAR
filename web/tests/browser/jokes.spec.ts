@@ -20,6 +20,12 @@ const picture = (page: Page, name: string) =>
 
 const tooWide = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
 
+const numberColumn = (page: Page) =>
+  page.locator('w-list-item').first().evaluate((row) => {
+    const text = row.querySelector('.joke') as Element
+    return text.getBoundingClientRect().left - row.getBoundingClientRect().left
+  })
+
 const violations = async (page: Page) => {
   await page.evaluate(axe.source)
   return await page.evaluate(async () => {
@@ -34,6 +40,10 @@ test('tells the chosen number of different jokes', async ({ page }) => {
   await open(page)
   await expect(page.getByRole('heading', { name: 'Fresh jokes, no repeats' })).toBeVisible()
   await picture(page, 'start')
+  await page.getByRole('combobox', { name: 'Category' }).click()
+  await expect(page.getByRole('option', { name: 'coding' })).toBeVisible()
+  await picture(page, 'menu')
+  await page.keyboard.press('Escape')
   await choose(page, 'coding', '4')
   const jokes = page.locator('.joke')
   await expect(jokes).toHaveCount(4)
@@ -42,6 +52,8 @@ test('tells the chosen number of different jokes', async ({ page }) => {
   await expect(jokes).toHaveCount(9)
   expect(new Set(await jokes.allTextContents()).size).toBe(9)
   await picture(page, 'jokes')
+  await expect(page.getByRole('region', { name: 'Your choice' })).toHaveCSS('border-top-width', '1px')
+  expect(await numberColumn(page)).toBeLessThan(80)
   expect(await tooWide(page)).toBeLessThanOrEqual(0)
   expect(problems).toEqual([])
 })
