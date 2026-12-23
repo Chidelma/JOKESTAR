@@ -236,3 +236,6 @@ _Pvt_Extensions
 AGENTS.md
 CLAUDE.md
 .github/copilot-instructions.md
+
+# Java build output
+Java/out/
