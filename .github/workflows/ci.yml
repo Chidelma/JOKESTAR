@@ -1,10 +1,8 @@
 name: CI
 
 on:
-  push:
-    branches: [main, master, staging, release/*]
   pull_request:
-    branches: [main, master, staging]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -25,3 +23,18 @@ jobs:
 
       - run: bun install --frozen-lockfile
       - run: bunx tsc --noEmit
+
+  web-duvay-files:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+
+      - run: bun run duvay
+      - run: git diff --exit-code -- client
