@@ -1,0 +1,36 @@
+{
+  "server": { "host": "127.0.0.1", "port": 8080, "maxbody": 1024 },
+  "outgoing": { "hosts": ["us-central1-geotab-interviews.cloudfunctions.net"] },
+  "jokes": {
+    "categoriesaddress": "https://us-central1-geotab-interviews.cloudfunctions.net/joke_category",
+    "jokeaddress": "https://us-central1-geotab-interviews.cloudfunctions.net/joke",
+    "timeoutmilliseconds": 2000,
+    "local": {
+      "animals": [
+        "My cat filed a complaint. The food bowl was only half full, and half is basically empty.",
+        "The snail bought a fast car and painted an S on it, so people could say: look at that S car go.",
+        "A penguin walked into a warm office, looked around, and asked who was in charge of the ice.",
+        "My dog learned to fetch the newspaper. Now he wants to discuss it.",
+        "The owl joined the night shift and finally felt understood."
+      ],
+      "coding": [
+        "I fixed the bug. The bug has thanked me and moved to another file.",
+        "The function had one job. It returned early.",
+        "Our tests all passed, which made everyone very suspicious.",
+        "I named the variable temp. That was four years ago.",
+        "The code worked on the first run, so we ran it again to find out why.",
+        "A loop walked into a bar, and a bar, and a bar, and a bar.",
+        "The comment said do not touch. The comment was right.",
+        "I asked for a simple change. The build asked for a moment alone.",
+        "There are two ways to write code with no errors. Only the third one compiles.",
+        "The server said it was fine. The server says that a lot.",
+        "We removed the old feature, and three new features stopped working."
+      ],
+      "food": [
+        "The bread went to therapy because it felt it was always being kneaded.",
+        "I made a salad so large that it now has its own postcode.",
+        "The soup of the day is yesterday's soup with more confidence."
+      ]
+    }
+  }
+}
