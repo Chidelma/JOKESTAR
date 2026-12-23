@@ -1,6 +1,12 @@
 import axe from 'axe-core'
 import { expect, type Page, test } from '@playwright/test'
 
+const open = async (page: Page) => {
+  const categories = page.waitForResponse((response) => response.url().endsWith('/categories'))
+  await page.goto('/')
+  await (await categories).finished()
+}
+
 const choose = async (page: Page, category: string, count: string) => {
   await page.getByRole('combobox', { name: 'Category' }).click()
   await page.getByRole('option', { name: category }).click()
@@ -25,7 +31,7 @@ const violations = async (page: Page) => {
 test('tells the chosen number of different jokes', async ({ page }) => {
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))
-  await page.goto('/')
+  await open(page)
   await expect(page.getByRole('heading', { name: 'Fresh jokes, no repeats' })).toBeVisible()
   await picture(page, 'start')
   await choose(page, 'coding', '4')
@@ -34,18 +40,25 @@ test('tells the chosen number of different jokes', async ({ page }) => {
   expect(new Set(await jokes.allTextContents()).size).toBe(4)
   await choose(page, 'Any category', '9')
   await expect(jokes).toHaveCount(9)
+  expect(new Set(await jokes.allTextContents()).size).toBe(9)
   await picture(page, 'jokes')
   expect(await tooWide(page)).toBeLessThanOrEqual(0)
-  expect(await violations(page)).toEqual([])
   expect(problems).toEqual([])
 })
 
 test('says why when a category is too small', async ({ page }) => {
-  await page.goto('/')
+  await open(page)
   await choose(page, 'food', '5')
   await expect(page.getByRole('alert')).toContainText('Only 3 different jokes were found.')
   await picture(page, 'problem')
   await choose(page, 'food', '3')
   await expect(page.locator('.joke')).toHaveCount(3)
   await expect(page.getByRole('alert')).toHaveCount(0)
+})
+
+test('has no accessibility violation with jokes on the page', async ({ page }) => {
+  await open(page)
+  await choose(page, 'coding', '4')
+  await expect(page.locator('.joke')).toHaveCount(4)
+  expect(await violations(page)).toEqual([])
 })

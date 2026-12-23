@@ -28,7 +28,15 @@ export default class JokeServiceTest {
 
   async testRefusesAnUnknownCategory(): Promise<void> {
     const service = this.service(async () => ['dev'])
-    Assert.equals('There is no category with this name.', await this.refusal(service.jokes({ category: 'x', count: 1 })))
+    Assert.equals('This category is not available now. Reload the page to see the current list.', await this.refusal(service.jokes({ category: 'x', count: 1 })))
+  }
+
+  async testRefusesAnOutsideCategoryWhenTheJokesStopArriving(): Promise<void> {
+    const service = this.service(async () => ['dev'], async () => { throw new SourceFailed('down') })
+    Assert.equals(
+      'This category is not available now. Reload the page to see the current list.',
+      await this.refusal(service.jokes({ category: 'dev', count: 1 })),
+    )
   }
 
   async testRefusesNoNumber(): Promise<void> {
@@ -51,10 +59,13 @@ export default class JokeServiceTest {
     Assert.equals('Choose a number from 1 to 9.', await this.refusal(service.jokes({ count: 1.5 })))
   }
 
-  private service(categories: () => Promise<string[]>): JokeService {
+  private service(
+    categories: () => Promise<string[]>,
+    jokes = async (_category: string | undefined, count: number) => ['o1', 'o2'].slice(0, count),
+  ): JokeService {
     this.outsideJokeService = {
       categories,
-      jokes: async (_category: string | undefined, count: number) => ['o1', 'o2'].slice(0, count),
+      jokes,
     } as unknown as OutsideJokeService
     this.localJokeService = {
       categories: () => ['coding'],

@@ -63,7 +63,7 @@ export default class JokeService {
 
   private requireKnown(category: string | undefined, known: string[]): void {
     if (![undefined, ...known].includes(category)) {
-      throw new ChoiceRefused('There is no category with this name.')
+      throw new ChoiceRefused('This category is not available now. Reload the page to see the current list.')
     }
   }
 
