@@ -1,0 +1,7 @@
+<section class="panel" aria-label="Your choice">
+  <div class="choice">
+    <w-select label="Category" :items="picker.items" :value="picker.category" on:change="picker.chooseCategory($event)"></w-select>
+    <w-number-input label="How many (1 to 9)" min="1" max="9" :value="picker.count" on:change="picker.chooseCount($event)"></w-number-input>
+  </div>
+  <w-btn variant="filled" block size="lg" on:click="picker.tell()">Tell me jokes</w-btn>
+</section>

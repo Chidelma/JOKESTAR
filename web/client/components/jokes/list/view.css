@@ -1,0 +1,7 @@
+.answer { display: grid; gap: var(--w-space-4); min-width: 0; }
+.jokes { counter-reset: joke; display: grid; gap: var(--w-space-3); padding: 0; background: transparent; }
+.jokes w-list-item { counter-increment: joke; display: flex; gap: var(--w-space-3); height: auto; padding: var(--w-space-4); white-space: normal; border: 1px solid var(--w-border); border-radius: 0.75rem; }
+.jokes w-list-item::before { content: counter(joke); flex: none; min-width: 1.5rem; font-weight: 700; color: var(--w-primary); }
+.joke { white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
+.note { margin: 0; font-size: 0.875rem; color: var(--w-text-subtle); }
+.hint { margin: 0; padding: var(--w-space-8) 0; text-align: center; color: var(--w-text-subtle); }

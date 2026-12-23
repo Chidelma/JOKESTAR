@@ -1,0 +1,2 @@
+.choice { display: grid; gap: var(--w-space-4); }
+@media (min-width: 34rem) { .choice { grid-template-columns: 2fr 1fr; } }

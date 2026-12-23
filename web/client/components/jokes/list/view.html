@@ -1,0 +1,19 @@
+<section class="panel" aria-label="Jokes">
+  <div class="answer" aria-live="polite">
+    <logic :if="picker.problem">
+      <w-alert type="error" variant="tonal" title="No jokes this time" :text="picker.problem"></w-alert>
+    </logic>
+    <logic :else-if="picker.jokes.length">
+      <h2>Your jokes</h2>
+      <w-list class="jokes" aria-label="Your jokes">
+        <loop :for="joke of picker.jokes">
+          <w-list-item><span class="joke">{joke}</span></w-list-item>
+        </loop>
+      </w-list>
+      <p class="note">{picker.note}</p>
+    </logic>
+    <logic else>
+      <p class="hint">Your jokes show here.</p>
+    </logic>
+  </div>
+</section>
